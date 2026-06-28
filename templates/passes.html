@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange Lining – Passes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🚆 Orange Lining</h1>
+            <h2>Passes</h2>
+
+            <div class="info-box">
+                <p>🎫 <strong>Active Pass:</strong> {{ active_pass if active_pass else "None" }}</p>
+            </div>
+
+            {% if message %}
+                <p class="message">{{ message }}</p>
+            {% endif %}
+
+            <h3>Buy a Pass</h3>
+            <form method="POST">
+                <select name="pass_type" required>
+                    {% for pass_name, price in passes.items() %}
+                        <option value="{{ pass_name }}">{{ pass_name }} – Rs {{ price }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Buy Pass</button>
+            </form>
+
+            <a href="/home"><button class="back">⬅ Back to Home</button></a>
+        </div>
+    </div>
+</body>
+</html>

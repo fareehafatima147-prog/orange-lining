@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange Lining – Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🚆 Orange Lining</h1>
+            <h2>Welcome, {{ user }}!</h2>
+
+            <div class="info-box">
+                <p>💳 <strong>Balance:</strong> Rs {{ balance }}</p>
+                <p>🎫 <strong>Active Pass:</strong> {{ active_pass if active_pass else "None" }}</p>
+                <p>⭐ <strong>Points:</strong> {{ points }}</p>
+            </div>
+
+            <h3>Load Balance</h3>
+            <form method="POST" action="/load_balance">
+                <input type="number" name="amount" placeholder="Enter amount" required>
+                <button type="submit">Load</button>
+            </form>
+
+            <div class="nav-buttons">
+                <a href="/trip"><button>🗺️ Plan a Trip</button></a>
+                <a href="/passes"><button>🎫 Passes</button></a>
+                <a href="/logout"><button class="logout">Logout</button></a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
