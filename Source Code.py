@@ -16,8 +16,8 @@ MAX_FARE = 50
 
 PASSES_PRICES = {
     "Daily": 200,
-    "Weekly": 300,
-    "Monthly": 500
+    "Weekly": 500,
+    "Monthly": 1800
 }
 
 STATIONS = [

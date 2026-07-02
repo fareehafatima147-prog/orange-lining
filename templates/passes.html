@@ -1,37 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orange Lining – Passes</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stylepasses.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    <div class="container">
-        <div class="card">
-            <h1>🚆 Orange Lining</h1>
-            <h2>Passes</h2>
 
-            <div class="info-box">
-                <p>🎫 <strong>Active Pass:</strong> {{ active_pass if active_pass else "None" }}</p>
-            </div>
-
-            {% if message %}
-                <p class="message">{{ message }}</p>
-            {% endif %}
-
-            <h3>Buy a Pass</h3>
-            <form method="POST">
-                <select name="pass_type" required>
-                    {% for pass_name, price in passes.items() %}
-                        <option value="{{ pass_name }}">{{ pass_name }} – Rs {{ price }}</option>
-                    {% endfor %}
-                </select>
-                <button type="submit">Buy Pass</button>
-            </form>
-
-            <a href="/home"><button class="back">⬅ Back to Home</button></a>
+  <section class="passes">
+    <div class="content">
+      <header>
+        <div class="logo">
+          <img src="{{ url_for('static', filename='images/logo.png') }}" alt="">
         </div>
+
+        <div class="nav">
+          <a href="/home">Home</a>
+          <a href="/trip">Plan a Trip</a>
+          <a href="/passes">Passes</a>
+          <a href="/points">Points and Badges</a>
+          <div class="profile">
+            <img src="{{ url_for('static', filename='images/profile.avif') }}" alt="Profile" class="profile-pic">
+
+            <div class="dropdown">
+              <h1>Hi, {{ session['user'] }}!</h1>
+              <a href="/home">Load Balance</a>
+              <a href="/logout">Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="heading">
+        <h1>Travel Passes</h1>
+        <p>Choose the pass that best fits your travel needs</p>
+        {% if message %}
+          <p style="color:#ff6a00; font-family:'Share Tech',sans-serif;">{{ message }}</p>
+        {% endif %}
+        <p style="color:white; font-family:'Share Tech',sans-serif;">Active Pass: {{ active_pass if active_pass else "None" }}</p>
+      </div>
+
+      <div class="types">
+
+        <form method="POST">
+          <input type="hidden" name="pass_type" value="Daily">
+          <div class="pass-box daily">
+            <h1><span>Daily Pass</span> Rs.200</h1>
+            <p><span class="tick">✔</span>Unlimited travel for 24 hours</p>
+            <p><span class="tick">✔</span>Valid on all Orange Line trains</p>
+            <p><span class="tick">✔</span>Perfect for tourists</p>
+            <button type="submit">Buy now</button>
+          </div>
+        </form>
+
+        <form method="POST">
+          <input type="hidden" name="pass_type" value="Weekly">
+          <div class="pass-box weekly">
+            <h1><span>Weekly Pass</span> Rs.500</h1>
+            <p><span class="tick">✔</span>7 days of unlimited travel</p>
+            <p><span class="tick">✔</span>Save upto 30%</p>
+            <p><span class="tick">✔</span>Ideal for commuters</p>
+            <button type="submit">Buy now</button>
+          </div>
+        </form>
+
+        <form method="POST">
+          <input type="hidden" name="pass_type" value="Monthly">
+          <div class="pass-box monthly">
+            <h1><span>Monthly Pass</span> Rs.1800</h1>
+            <p><span class="tick">✔</span>30 days of unlimited travel</p>
+            <p><span class="tick">✔</span>Save upto 40%</p>
+            <p><span class="tick">✔</span>Best value for regular travellers</p>
+            <button type="submit">Buy now</button>
+          </div>
+        </form>
+
+      </div>
+
     </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="help">
+        <h1>Help</h1>
+        <a href="/faqs">FAQs</a>
+        <a href="/how-it-works">How It Works</a>
+        <a href="/fare-guide">Fare & Pass Guide</a>
+      </div>
+      <div class="contact">
+        <h1>Contact Us</h1>
+        <a href="mailto:support@orangelining.pk">support@orangelining.pk</a>
+        <p>0800-OLINE</p>
+        <p>Lahore, Pakistan</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2025 Orange Lining | Orange Line Metro Lahore</p>
+    </div>
+  </footer>
+
 </body>
+
 </html>

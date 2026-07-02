@@ -1,0 +1,43 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Orbitron", sans-serif;
+  overflow-x: hidden;
+  font-size: clamp(14px, 1.2vw, 16px);
+}
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+header h1 {
+  font-size: 30px;
+  text-align: center;
+}
+
+.background {
+  background-color: gray;
+  min-height: 100vh;
+  background-position: relative;
+  padding: 40px 60px;
+}
+
+.material{
+  padding-top: 20px;
+}
+.material p{
+  font-family: "Share Tech", sans-serif;
+  line-height: 1.3;
+}
+
+.question {
+  font-weight: 600;
+}
+

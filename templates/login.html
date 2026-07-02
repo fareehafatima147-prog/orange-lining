@@ -1,26 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orange Lining – Login</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&family=Share+Tech&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='stylelogin.css') }}">
 </head>
-<body>
-    <div class="container">
-        <div class="card">
-            <h1>🚆 Orange Lining</h1>
-            <h2>Login</h2>
-            {% if error %}
-                <p class="error">{{ error }}</p>
-            {% endif %}
-            <form method="POST">
-                <input type="text" name="username" placeholder="Username / Email" required>
-                <input type="password" name="password" placeholder="Password" required>
-                <button type="submit">Login</button>
-            </form>
-            <p>Don't have an account? <a href="/register">Register here</a></p>
-        </div>
+
+<body class="login-page">
+  <section class="page">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='images/logo3.png') }}" alt="Logo">
     </div>
+    <div class="wrap">
+      <div class="box">
+        <h1>Login</h1>
+
+        {% if error %}
+          <p style="color:#ff6a00; font-family:'Share Tech',sans-serif; text-align:center;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter username" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+          <div class="remember-me">
+            <input type="checkbox" id="remember">
+            <label for="remember">Remember me</label>
+          </div>
+
+          <button type="submit">Login</button>
+        </form>
+
+        <a href="/forgot">Forgot Password?</a>
+        <a href="/register">Register Here</a>
+      </div>
+    </div>
+  </section>
 </body>
 </html>

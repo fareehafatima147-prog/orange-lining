@@ -1,35 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orange Lining – Home</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orange Lining</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stylehome.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 </head>
+
 <body>
-    <div class="container">
-        <div class="card">
-            <h1>🚆 Orange Lining</h1>
-            <h2>Welcome, {{ user }}!</h2>
-
-            <div class="info-box">
-                <p>💳 <strong>Balance:</strong> Rs {{ balance }}</p>
-                <p>🎫 <strong>Active Pass:</strong> {{ active_pass if active_pass else "None" }}</p>
-                <p>⭐ <strong>Points:</strong> {{ points }}</p>
-            </div>
-
-            <h3>Load Balance</h3>
-            <form method="POST" action="/load_balance">
-                <input type="number" name="amount" placeholder="Enter amount" required>
-                <button type="submit">Load</button>
-            </form>
-
-            <div class="nav-buttons">
-                <a href="/trip"><button>🗺️ Plan a Trip</button></a>
-                <a href="/passes"><button>🎫 Passes</button></a>
-                <a href="/logout"><button class="logout">Logout</button></a>
-            </div>
-        </div>
+  <header>
+    <div class="logo">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="">
     </div>
+
+    <div class="nav">
+      <a href="/home">Home</a>
+      <a href="/trip">Plan a Trip</a>
+      <a href="/passes">Passes</a>
+      <a href="/points">Points and Badges</a>
+      <div class="profile">
+        <img src="{{ url_for('static', filename='images/profile.avif') }}" alt="Profile" class="profile-pic">
+
+        <div class="dropdown">
+          <h1>Hi, {{ user }}!</h1>
+          <p>Current Balance: Rs. {{ balance }}</p>
+          <p>Pass in Use: {{ active_pass if active_pass else "None" }}</p>
+          <a href="#" onclick="document.getElementById('loadBalanceModal').style.display='flex'; return false;">Load
+            Balance</a>
+          <a href="/logout">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="landing">
+    <div class="hero-content">
+      <h1 class="fade-left"> Find your <span>orange lining</span>. </h1>
+      <p class="subtext">In the rush, the noise, and the waiting, there's a line that moves you forward — steady,
+        bright, and unmistakably orange.</p>
+      <form action="/trip">
+        <div class="search">
+          <input type="text" placeholder="Search for stations or routes">
+          <a href="/trip" class="search-icon">
+            <i class="bi bi-search"></i>
+          </a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="material">
+      <h1>About Orange Line Train</h1>
+      <p>The Orange Line Metro Train is Lahore's first modern rapid transit system, designed to make daily travel
+        faster, safer, and more efficient. Stretching across the city, it connects major areas through a dedicated
+        elevated and underground rail network.</p>
+      <p>Built with comfort and accessibility in mind, the Orange Line reduces traffic congestion while offering a
+        reliable and eco-friendly alternative to road transport.</p>
+      <ul>
+        <li>Fully automated, driverless trains</li>
+        <li>Air-conditioned coaches and stations</li>
+        <li>Free Wi-Fi at all stations</li>
+        <li>Accessible for people with disabilities</li>
+        <li>Electronic ticketing and smart cards</li>
+        <li>24/7 security and surveillance</li>
+      </ul>
+    </div>
+
+    <div class="train">
+      <img src="{{ url_for('static', filename='images/train8.jpg') }}">
+    </div>
+  </section>
+
+  <div id="loadBalanceModal"
+    style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); align-items:center; justify-content:center; z-index:999;">
+    <div style="background:#211e1e; border:2px solid #b0390d; border-radius:15px; padding:30px; width:320px;">
+      <h2 style="color:white; text-align:center; margin-bottom:15px;">Load Balance</h2>
+      <form method="POST" action="/load_balance">
+        <input type="number" name="amount" placeholder="Enter amount" required
+          style="width:100%; padding:10px; border-radius:6px; border:none; margin-bottom:15px; background:#1b1b1b; color:white; font-family:'Share Tech',sans-serif;">
+        <button type="submit"
+          style="width:100%; padding:10px; background:#b0390d; color:white; border:none; border-radius:8px; font-family:'Orbitron',sans-serif; cursor:pointer;">Load</button>
+      </form>
+      <p style="text-align:center; margin-top:10px;"><a href="#"
+          onclick="document.getElementById('loadBalanceModal').style.display='none'; return false;"
+          style="color:#b0390d;">Cancel</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <div class="help">
+        <h1>Help</h1>
+        <a href="/faqs">FAQs</a>
+        <a href="/how-it-works">How It Works</a>
+        <a href="/fare-guide">Fare & Pass Guide</a>
+      </div>
+      <div class="contact">
+        <h1>Contact Us</h1>
+        <a href="mailto:support@orangelining.pk">support@orangelining.pk</a>
+        <p>0800-OLINE</p>
+        <p>Lahore, Pakistan</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2025 Orange Lining | Orange Line Metro Lahore</p>
+    </div>
+  </footer>
 </body>
+
 </html>

@@ -1,0 +1,243 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Orbitron", sans-serif;
+}
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  position: absolute;
+  top: 40px;
+  left: 40px;
+}
+
+.logo img {
+  width: clamp(120px, 15vw, 200px);
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: right;
+  align-items: center;
+  gap: 45px;
+  padding-top: 40px;
+  padding-right: 40px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: white;
+  font-size: clamp(13px, 1.4vw, 15px);
+  font-weight: 600;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.profile {
+  position: relative;
+}
+
+.profile-pic {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 50px;
+  background-color: #211e1e;
+  border-radius: 10px;
+  width: min(90vw, 410px);
+  padding: 20px 20px;
+  box-shadow: 0 6px 20px rgba(190, 61, 13, 0.25);
+}
+
+.dropdown h1 {
+  padding-left: 16px;
+  color: #be3d0d;
+  font-size: clamp(18px, 4vw, 26px);
+  text-align: center;
+}
+
+.dropdown p {
+  padding-left: 16px;
+  color: white;
+  font-size: clamp(13px, 2.8vw, 16px);
+  font-family: "Share Tech", sans-serif;
+  line-height: 0.1;
+}
+
+.dropdown a {
+  display: block;
+  padding: 10px 16px;
+  color: #be3d0d;
+  font-size: clamp(13px, 2.8vw, 15px);
+  text-decoration: none;
+}
+
+.dropdown a:hover {
+  background-color: #393937;
+  text-decoration: none;
+  width: 150px;
+}
+
+
+.profile:hover .dropdown {
+  display: flex;
+  flex-direction: column;
+}
+
+.passes {
+  min-height: 100vh;
+  background-color: #4a4a48;
+  padding: 60px 60px;
+  background-image: url(images/trn2.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow-x: hidden;
+}
+
+.content {
+  background-color: #3939379c;
+  border-radius: 15px;
+  padding: 20px 40px;
+  margin-top: 60px;
+}
+
+.heading {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.heading h1 {
+  color: white;
+  font-size: clamp(24px, 3vw, 38px);
+}
+
+.heading p {
+  color: #8c8c8a;
+  font-family: "Share Tech", sans-serif;
+  font-size: 20px;
+  margin-top: 0px;
+}
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.pass-box {
+  background-color: rgb(27, 27, 27);
+  border: 2px solid #682107;
+  border-radius: 15px;
+  color: #b0390d;
+  width: 320px;
+  padding: 15px;
+}
+
+.pass-box h1 {
+  font-size: 25px;
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.pass-box h1 span{
+  color: white;
+}
+
+.pass-box p {
+  color: white;
+  font-size: 15px;
+  font-family: "Share Tech", sans-serif;
+}
+
+.pass-box button {
+  width: 100%;
+  background-color: #b0390d;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  height: 30px;
+  font-family: "Orbitron", sans-serif;
+  color: rgb(186, 182, 182);
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+.pass-box button:hover {
+  background-color: #a8634a;
+  cursor: pointer;
+}
+
+.tick {
+  padding: 5px;
+}
+
+footer {
+  height: 50vh;
+  width: 100%;
+  background-color: #211e1e;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  padding-top: 15px;
+}
+
+.footer-content h1 {
+  color: #be3d0d;
+  font-size: clamp(20px, 2.5vw, 30px);
+}
+
+.help {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.help a,
+.contact a,
+.contact p {
+  color: #be3d0d;
+  font-size: clamp(14px, 1.4vw, 17px);
+  text-decoration: none;
+}
+
+.help a:hover,
+.contact a:hover {
+  color: #696967;
+}
+
+.copyright {
+  color: rgb(142, 141, 141);
+  display: flex;
+  justify-content: center;
+  font-size: clamp(12px, 1.2vw, 15px);
+}

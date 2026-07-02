@@ -1,0 +1,247 @@
+ * {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Orbitron", sans-serif;
+  background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+    url("images/trn2.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+
+.logo img {
+  width: clamp(120px, 15vw, 200px);
+  height: auto;
+}
+
+.top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+
+
+.nav a {
+  text-decoration: none;
+  color: white;
+  font-size: clamp(13px, 1.4vw, 15px);
+  font-weight: 600;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+.profile {
+  position: relative;
+}
+
+.profile-pic {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 50px;
+  background-color: #211e1e;
+  border-radius: 10px;
+  width: min(90vw, 410px);
+  padding: 20px 20px;
+  box-shadow: 0 6px 20px rgba(190, 61, 13, 0.25);
+}
+
+.dropdown h1 {
+  padding-left: 16px;
+  color: #be3d0d;
+  font-size: clamp(18px, 4vw, 26px);
+  text-align: center;
+}
+
+.dropdown p {
+  padding-left: 16px;
+  color: white;
+  font-size: clamp(13px, 2.8vw, 16px);
+  font-family: "Share Tech", sans-serif;
+  line-height: 0.1;
+}
+
+.dropdown a {
+  display: block;
+  padding: 10px 16px;
+  color: #be3d0d;
+  font-size: clamp(13px, 2.8vw, 15px);
+  text-decoration: none;
+}
+
+.dropdown a:hover {
+  background-color: #393937;
+  text-decoration: none;
+  width: 150px;
+}
+
+.profile:hover .dropdown {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.trip-container {
+  width: 480px;
+  background-color: #2b2b2b;
+  border: 2px solid #b0390d;
+  border-radius: 16px;
+  padding: 32px 36px;
+  color: white;
+  margin-top: 120px;
+  margin-bottom: 20px;
+}
+
+.trip-container h1 {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.trip-container p {
+  text-align: center;
+  font-family: "Share Tech", sans-serif;
+  color: #bfbfbf;
+  margin-bottom: 28px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.form-group input,
+.station-select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1.5px solid #b0390d;
+  background-color: #1f1f1f;
+  color: white;
+  font-family: "Share Tech", sans-serif;
+  font-size: 14px;
+}
+
+.station-select option {
+  background-color: #1f1f1f;
+}
+
+.form-group input:focus,
+.station-select:focus {
+  outline: none;
+  border-color: #ff6a00;
+  box-shadow: 0 0 6px rgba(255, 106, 0, 0.6);
+}
+
+.plan-btn {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background-color: #b0390d;
+  color: white;
+  font-size: 15px;
+  font-family: "Orbitron", sans-serif;
+  cursor: pointer;
+}
+
+.plan-btn:hover {
+  background-color: #a8634a;
+}
+
+.result-box {
+  margin-top: 22px;
+  padding: 12px;
+  background-color: #1c1c1c;
+  border-left: 4px solid #b0390d;
+  font-family: "Share Tech", sans-serif;
+  font-size: 14px;
+}
+
+footer {
+  height: 50vh;
+  width: 100%;
+  background-color: #211e1e;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  padding-top: 15px;
+}
+
+.footer-content h1 {
+  color: #be3d0d;
+  font-size: clamp(20px, 2.5vw, 30px);
+}
+
+.help {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.help a,
+.contact a,
+.contact p {
+  color: #be3d0d;
+  font-size: clamp(14px, 1.4vw, 17px);
+  text-decoration: none;
+}
+
+.help a:hover,
+.contact a:hover {
+  color: #696967;
+}
+
+.copyright {
+  color: rgb(142, 141, 141);
+  display: flex;
+  justify-content: center;
+  font-size: clamp(12px, 1.2vw, 15px);
+}
